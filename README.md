@@ -22,7 +22,7 @@ brew update
 brew upgrade --cask dreamtobepig/some/app-build-assistant
 ```
 
-如需卸载，运行 `brew uninstall --cask dreamtobepig/some/app-build-assistant`。手动安装的 Agent Skill 独立于 Homebrew 管理。
+如需卸载，运行 `brew uninstall --cask dreamtobepig/some/app-build-assistant`。
 
 ## 开始构建
 
@@ -30,17 +30,8 @@ brew upgrade --cask dreamtobepig/some/app-build-assistant
 2. 按预检结果配置 Android SDK 和 JDK，或在 Xcode 中配置 iOS 构建环境和签名。
 3. 选择构建组合，生成产物后在构建历史中查看结果。
 
-## 在 AI Agent 中使用
+## 连接远程构建主机
 
-远程 Skill `app-build` 使用已开启共享的构建主机。先在「远程构建 → 共享本机」授权工程。同一台 Mac 上使用时选择 `127.0.0.1`。从默认安装位置执行以下命令，为 Codex 和 Claude Code 安装 Skill，并连接默认主机。
+在构建主机的「远程构建 → 共享本机」中授权工程。只向可信人员共享可信工程。
 
-```sh
-"/Applications/App 构建助手.app/Contents/Resources/scripts/install-skill.sh" all
-app-build connect
-```
-
-如果通过 DMG 手动安装，请改用 `"/Applications/App 构建助手.app/Contents/Helpers/app-build" connect` 连接。
-
-请在终端输入本次共享密码，勿将密码发送给 Agent。重新开启共享后需再次连接。仅向可信人员共享可信工程。
-
-本地 Skill `app-build-local` 可独立运行。从 [Releases](https://github.com/DreamToBePig/Some/releases/latest) 下载本机版 ZIP，解压后查看包内的 `references/setup.md`。移动平台的构建工具链需另行准备。
+通过 Homebrew 安装后，运行 `app-build connect` 连接默认主机。如果通过 DMG 手动安装，请改用 `"/Applications/App 构建助手.app/Contents/Helpers/app-build" connect`。请在终端输入本次共享密码，重新开启共享后需再次连接。
