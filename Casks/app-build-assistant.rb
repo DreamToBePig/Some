@@ -7,7 +7,7 @@ cask "app-build-assistant" do
   desc "Build and package Android, iOS and Kotlin Multiplatform apps"
   homepage "https://github.com/DreamToBePig/Some"
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "App 构建助手.app"
   binary "#{appdir}/App 构建助手.app/Contents/Helpers/app-build"
